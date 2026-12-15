@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Atelier — Blink Echo Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <div id="logo" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span></div>
+    <div>
+      <h1>ECHO ATELIER</h1>
+      <p id="tagline">Blink Echo spot-the-difference · hold <b>B</b> and the twin picture flashes over itself — only the lies move</p>
+    </div>
+  </div>
+  <div id="ledger" title="Everything in the game, counted">
+    <span><b>24</b> painted scenes</span><span><b>168</b> differences</span>
+    <span><b>12</b> mutation kinds</span><span><b>4</b> modes</span><span><b>72</b> stars to earn</span>
+  </div>
+</header>
+
+<main id="stage">
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card" id="scene-card">
+      <label>SCENE <span id="scene-no">1 / 24</span></label>
+      <strong id="scene-name">Lantern Harbor</strong>
+      <small id="scene-tier">Gentle tier · find 7</small>
+    </div>
+    <div class="hud-card big" id="counter-card">
+      <label>DIFFERENCES</label>
+      <strong><span id="found-count">0</span> found · <span id="remain-count">7</span> remain</strong>
+      <div id="pips" aria-hidden="true"></div>
+    </div>
+    <div class="hud-card" id="timer-card">
+      <label>TIME <span id="clock">2:30</span></label>
+      <div id="timer-track"><div id="timer-fill"></div></div>
+      <small id="hearts">♥♥♥ <span id="mistakes">0 mistakes</span></small>
+    </div>
+    <div class="hud-card" id="score-card">
+      <label>SCORE</label>
+      <strong id="score">0</strong>
+      <small id="combo">combo ×1 · streak 0</small>
+    </div>
+  </section>
+
+  <section id="panels">
+    <figure class="panel" id="panel-left">
+      <figcaption>ORIGINAL <span class="panel-note">click a difference here…</span></figcaption>
+      <canvas id="canvas-left" width="600" height="450"></canvas>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>≠</span></div>
+    <figure class="panel" id="panel-right">
+      <figcaption>THE TWIN <span class="panel-note">…or here — both panels count</span></figcaption>
+      <canvas id="canvas-right" width="600" height="450"></canvas>
+    </figure>
+    <div id="banner" hidden></div>
+  </section>
+
+  <section id="controls">
+    <button id="btn-blink" class="primary" title="Hold B: flash the twin over the original">◎ BLINK ECHO <small>hold B · <span id="blink-charges">∞</span></small></button>
+    <button id="btn-hint" title="H: pulse the quadrant hiding one difference">✦ Hint <small>H · −150 pts</small></button>
+    <button id="btn-pause" title="P">❚❚ Pause</button>
+    <button id="btn-restart" title="R">↺ Restart scene</button>
+    <button id="btn-next" title="N">Next scene ▸</button>
+    <div id="modes" role="group" aria-label="Modes">
+      <button data-mode="story" class="mode on">Story 24</button>
+      <button data-mode="sprint" class="mode">Sprint 90s</button>
+      <button data-mode="zen" class="mode">Zen</button>
+      <button data-mode="master" class="mode">Blink Master</button>
+    </div>
+    <p id="message" role="status">Seven things in the twin are lying. Click one.</p>
+  </section>
+
+  <section id="atlas" aria-label="Scene atlas">
+    <label>ATLAS — 24 SCENES</label>
+    <div id="atlas-grid"></div>
+    <small id="atlas-note">★ clear a scene · ★★ no hints · ★★★ no mistakes, no hints, under par</small>
+  </section>
+</main>
+<footer>Keyboard: arrows move the lens · Enter marks · B blink · H hint · P pause · R restart · N next &nbsp;|&nbsp; Wrong clicks cost 5 seconds and a heart. Three hearts, then the scene resets.</footer>
+<script type="module" src="src/ui.js"></script>
+</body>
+</html>
